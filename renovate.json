@@ -1,0 +1,46 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":automergeMinor",
+    ":automergeDigest",
+    ":automergePr",
+    ":dependencyDashboard",
+    "helpers:pinGitHubActionDigests",
+    ":timezone(Europe/Berlin)",
+    "schedule:weekly"
+  ],
+  "labels": ["abhaengigkeiten"],
+  "platformAutomerge": true,
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 0,
+  "rangeStrategy": "bump",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["sicherheit"],
+    "schedule": ["at any time"]
+  },
+  "packageRules": [
+    {
+      "description": "Hauptversionen als eigene PRs, immer manuell pruefen",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["hauptversion"]
+    },
+    {
+      "description": "GitHub Actions per vollstaendigem Commit-SHA pinnen (Versionskommentar)",
+      "matchManagers": ["github-actions"],
+      "pinDigests": true
+    },
+    {
+      "description": "trivy-action erst ab v0.35.0 (Kompromittierung 03/2026)",
+      "matchPackageNames": ["aquasecurity/trivy-action"],
+      "allowedVersions": ">=0.35.0"
+    }
+  ]
+}
